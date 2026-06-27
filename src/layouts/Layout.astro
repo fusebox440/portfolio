@@ -1,7 +1,6 @@
 ---
 // src/layouts/Layout.astro
-// This is the base HTML shell for every page on the site.
-// Props let each page customize its title and description for SEO.
+import Navbar from "../components/ui/Navbar.astro";
 
 interface Props {
   title: string;
@@ -25,12 +24,12 @@ const {
     <!-- SEO -->
     <title>{title}</title>
 
-    <!-- Open Graph (for link previews on LinkedIn, Twitter etc) -->
+    <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
 
-    <!-- Favicon placeholder -->
+    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Google Fonts: Space Grotesk + Inter -->
@@ -42,7 +41,8 @@ const {
     />
   </head>
 
-  <body class="bg-[#0a0a0a] text-white font-inter antialiased">
+  <body class="bg-[#0a0a0a] text-white antialiased">
+    <Navbar />
     <slot />
   </body>
 </html>
